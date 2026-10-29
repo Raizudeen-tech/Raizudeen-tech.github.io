@@ -1664,9 +1664,561 @@
       line-height: 1.7;
       margin-bottom: 1.5rem;
     }
+
+    /* ==========================================================================
+       OPENING ANIMATION SUITE: 5 AI-NATIVE EXPERIENCES
+       1. Bare-Metal H100 Kernel Boot
+       2. Logit Sampling / Greedy Candidate Decoding
+       3. BPE Subword Token Assembly (Reverse Morph)
+       4. Self-Attention Head Heatmap & Dynamic Arc Trace
+       5. Interactive Agentic DAG State Machine Ignition
+       ========================================================================== */
+
+    
+    
+    /* Unified Section & Card Spacing: Eliminate Giant Voids */
+    .section {
+      padding: 2.75rem 0;
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .playground-box {
+      margin-bottom: 0;
+    }
+
+    .agent-trace-wrap {
+      margin-bottom: 0;
+    }
+
+    .case-studies-list {
+      gap: 1.5rem;
+    }
+
+    .experience-section {
+      margin-bottom: 1.25rem;
+    }
+
+    .contact-box {
+      margin: 2.5rem 0 1.5rem;
+    }
+
+    .site-footer {
+      padding: 1.5rem 0 2.5rem;
+    }
+
+    @media (max-width: 768px) {
+      .section {
+        padding: 2rem 0;
+      }
+      .section-header {
+        margin-bottom: 1.35rem;
+      }
+      .contact-box {
+        margin: 2rem 0 1.25rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .section {
+        padding: 1.75rem 0;
+      }
+      .section-header {
+        margin-bottom: 1.15rem;
+      }
+      .contact-box {
+        margin: 1.5rem 0 1rem;
+      }
+    }
+
+    /* Harmonized Hero Padding & Flow Spacing */
+    .hero {
+      padding: 1.75rem 0 3rem;
+    }
+
+    .hero-preface {
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-title-wrap {
+      margin-bottom: 1.25rem;
+    }
+
+    .hero-title {
+      margin-bottom: 0;
+    }
+
+    .hero-agent-circuit {
+      margin: 1.25rem 0 1.75rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero {
+        padding: 1.5rem 0 2rem;
+      }
+      .animation-dock {
+        padding: 0.3rem 0.5rem;
+        margin-bottom: 1rem;
+      }
+      .dock-btn {
+        padding: 0.2rem 0.45rem;
+        font-size: 0.68rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero {
+        padding: 1.25rem 0 1.5rem;
+      }
+      .hero-preface {
+        margin-bottom: 0.65rem;
+      }
+      .animation-dock {
+        margin-bottom: 0.85rem;
+      }
+    }
+
+    /* Animation Dock / FX Controller */
+    .animation-dock {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 0.35rem 0.65rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.02);
+      transition: all 0.2s ease;
+    }
+
+    .animation-dock::-webkit-scrollbar {
+      display: none;
+    }
+
+    .animation-dock:hover {
+      border-color: #d0cec5;
+    }
+
+    .dock-header {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      flex-shrink: 0;
+      padding-right: 0.25rem;
+    }
+
+    .dock-pulse {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent-blue);
+      box-shadow: 0 0 0 0 rgba(24, 86, 235, 0.4);
+      animation: dockPulse 2s infinite;
+    }
+
+    @keyframes dockPulse {
+      0% { box-shadow: 0 0 0 0 rgba(24, 86, 235, 0.5); }
+      70% { box-shadow: 0 0 0 6px rgba(24, 86, 235, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(24, 86, 235, 0); }
+    }
+
+    .dock-btns {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dock-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 500;
+      padding: 0.25rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .dock-btn:hover {
+      color: var(--text);
+      border-color: var(--text);
+    }
+
+    .dock-btn.active {
+      background: var(--bg-dark);
+      color: #ffffff;
+      border-color: var(--bg-dark);
+      font-weight: 600;
+    }
+
+    .dock-replay-btn {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 0.25rem 0.6rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+      margin-left: auto;
+    }
+
+    .dock-replay-btn:hover {
+      background: var(--text);
+      color: #ffffff;
+      border-color: var(--text);
+    }
+
+    /* 1. KERNEL BOOT OVERLAY */
+    .kernel-boot-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: #0d0f12;
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .kernel-boot-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .kernel-boot-overlay.shutter-exit {
+      transform: translateY(-100%);
+      opacity: 0.95;
+    }
+
+    .kernel-boot-terminal {
+      width: 100%;
+      max-width: 680px;
+      background: #14171c;
+      border: 1px solid #282c35;
+      border-radius: var(--radius-md);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      overflow: hidden;
+      font-family: var(--font-mono);
+    }
+
+    .kernel-boot-header {
+      background: #1b1e25;
+      padding: 0.65rem 1rem;
+      border-bottom: 1px solid #282c35;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .kernel-boot-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .kernel-boot-dots span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #3a3e4a;
+    }
+
+    .kernel-boot-title {
+      font-size: 0.72rem;
+      color: #9496a1;
+      letter-spacing: 0.04em;
+    }
+
+    .kernel-boot-skip {
+      background: none;
+      border: none;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #6b6f7d;
+      cursor: pointer;
+    }
+
+    .kernel-boot-skip:hover {
+      color: #ffffff;
+    }
+
+    .kernel-boot-logs {
+      padding: 1.25rem 1.25rem 0.5rem;
+      font-size: 0.78rem;
+      line-height: 1.7;
+      min-height: 170px;
+      color: #b0b4c0;
+    }
+
+    .kernel-log-line {
+      display: flex;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(4px);
+      animation: logLineIn 0.18s ease forwards;
+    }
+
+    @keyframes logLineIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .kernel-log-tag {
+      color: #3b82f6;
+      margin-right: 0.5rem;
+    }
+
+    .kernel-log-ok {
+      color: #10b981;
+      font-weight: 600;
+    }
+
+    .kernel-boot-progress {
+      height: 3px;
+      background: #242832;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .kernel-boot-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #1856eb, #10b981);
+      transition: width 0.08s linear;
+    }
+
+    .kernel-boot-status {
+      padding: 0.6rem 1.25rem;
+      background: #111317;
+      border-top: 1px solid #1f232b;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.7rem;
+      color: #6e7382;
+    }
+
+    /* 2 & 3. HERO TITLE CONTAINER & MORPHING/SAMPLING */
+    .hero-title-wrap {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .logit-hud {
+      margin-top: 0.65rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent-blue);
+      background: #eef2fd;
+      border: 1px solid #d2e0fb;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-sm);
+      animation: fadeSlideUp 0.3s ease;
+    }
+
+    .logit-cand {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8em;
+      padding: 1px 4px;
+      border-radius: 3px;
+      background: rgba(24, 86, 235, 0.08);
+      border: 1px solid rgba(24, 86, 235, 0.3);
+      color: var(--accent-blue);
+      margin: 0 2px;
+      vertical-align: baseline;
+      transition: all 0.1s ease;
+    }
+
+    .logit-snapped {
+      display: inline;
+      animation: tokenSnapSpring 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+    }
+
+    @keyframes tokenSnapSpring {
+      0% { transform: scale(0.9); opacity: 0.5; }
+      70% { transform: scale(1.03); }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* BPE Subword Assemble */
+    .bpe-subword-token {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.78em;
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin: 2px 2px;
+      line-height: 1.45;
+      vertical-align: middle;
+      transition: all 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+
+    .bpe-subword-token.assembling {
+      background: transparent !important;
+      border-color: transparent !important;
+      color: var(--text) !important;
+      font-family: var(--font-sans) !important;
+      font-size: inherit !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      box-shadow: none !important;
+      transform: none !important;
+    }
+
+    /* 4. ATTENTION ARCS OVERLAY */
+    .attention-svg-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 10;
+      overflow: visible;
+    }
+
+    .attention-arc {
+      fill: none;
+      stroke: var(--accent-blue);
+      stroke-width: 1.75;
+      stroke-dasharray: 6 3;
+      opacity: 0.85;
+      animation: dashTravel 2s linear infinite;
+      transition: stroke-width 0.2s ease, opacity 0.2s ease;
+    }
+
+    @keyframes dashTravel {
+      to { stroke-dashoffset: -36; }
+    }
+
+    .attention-badge-rect {
+      fill: #ffffff;
+      stroke: var(--accent-blue);
+      stroke-width: 1;
+      rx: 3;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+
+    .attention-badge-text {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 600;
+      fill: var(--accent-blue);
+      text-anchor: middle;
+      dominant-baseline: central;
+    }
+
+    .keyword-target {
+      cursor: crosshair;
+      border-bottom: 2px dashed rgba(24, 86, 235, 0.4);
+      padding: 0 2px;
+      border-radius: 2px;
+      transition: all 0.15s ease;
+    }
+
+    .keyword-target:hover,
+    .keyword-target.focused {
+      background: rgba(24, 86, 235, 0.12);
+      border-bottom-color: var(--accent-blue);
+    }
+
+    /* 5. AGENTIC DAG IGNITION */
+    .dag-radar-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      border: 1px solid var(--accent-green);
+      transform: translate(-50%, -50%) scale(1);
+      pointer-events: none;
+      animation: dagRadar 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes dagRadar {
+      0% { transform: translate(-50%, -50%) scale(1); opacity: 0.9; }
+      100% { transform: translate(-50%, -50%) scale(2.8); opacity: 0; }
+    }
+
+    .dag-node-badge {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      padding: 0.1rem 0.35rem;
+      background: #eef7f2;
+      border: 1px solid #c8e8d5;
+      color: var(--accent-green);
+      border-radius: 3px;
+      margin-left: 0.35rem;
+      font-weight: 600;
+      animation: badgePop 0.25s ease;
+    }
+
+    @keyframes badgePop {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
   </style>
 </head>
 <body>
+
+  <!-- ==========================================================================
+       EFFECT 1: BARE-METAL H100 KERNEL BOOT SEQUENCE OVERLAY (PRE-FLIGHT HUD)
+       ========================================================================== -->
+  <div id="kernelBootOverlay" class="kernel-boot-overlay" aria-hidden="true">
+    <div class="kernel-boot-terminal">
+      <div class="kernel-boot-header">
+        <div class="kernel-boot-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="kernel-boot-title">NVIDIA H100 SXM5 · 80GB HBM3 · PRE-FLIGHT RUNTIME</div>
+        <button class="kernel-boot-skip" id="kernelBootSkipBtn">[ESC / Skip]</button>
+      </div>
+      <div class="kernel-boot-logs" id="kernelBootLogs"></div>
+      <div class="kernel-boot-progress">
+        <div class="kernel-boot-bar" id="kernelBootBar"></div>
+      </div>
+      <div class="kernel-boot-status">
+        <span id="kernelBootStatusText">INITIALIZING MEMORY &amp; FABRIC BUS...</span>
+        <span id="kernelBootPct">0%</span>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Floating Telemetry HUD Tracking Mouse Cursor -->
   <div id="cursor-telemetry">tok_id: 15421 · p: 99.4%</div>
@@ -1713,9 +2265,35 @@
           <span>// Agentic Systems &amp; Autonomous Workflows</span>
         </div>
 
-        <h1 class="hero-title" id="heroTitle">
-          Architecting <em>autonomous agentic workflows</em> with deterministic guardrails, <strong>tool calling</strong>, and human-in-the-loop oversight.
-        </h1>
+        <!-- Interactive Animation Console / FX Dock -->
+        <div class="animation-dock" id="animationDock" role="toolbar" aria-label="Opening Animation Switcher">
+          <div class="dock-header">
+            <span class="dock-pulse"></span>
+            <span class="dock-title">OPENING FX:</span>
+          </div>
+          <div class="dock-btns">
+            <button class="dock-btn active" data-fx="master" title="Play cohesive multi-stage sequence">Master Sequence</button>
+            <button class="dock-btn" data-fx="boot" title="H100 Bare-Metal Kernel Boot Sequence">1. Kernel Boot</button>
+            <button class="dock-btn" data-fx="logits" title="Greedy Logit Sampling Candidate Decode">2. Logit Sampling</button>
+            <button class="dock-btn" data-fx="bpe" title="BPE Subword Token Assembly">3. BPE Subwords</button>
+            <button class="dock-btn" data-fx="attention" title="Self-Attention Head Arcs &amp; Heatmap">4. Attention Arcs</button>
+            <button class="dock-btn" data-fx="dag" title="Agentic State Machine Graph Ignition">5. Agentic DAG</button>
+          </div>
+          <button class="dock-replay-btn" id="replayActiveFx" title="Replay active animation">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+            <span>Replay</span>
+          </button>
+        </div>
+
+        <div class="hero-title-wrap" id="heroTitleWrap">
+          <svg class="attention-svg-overlay" id="attentionSvgOverlay" aria-hidden="true"></svg>
+          <h1 class="hero-title" id="heroTitle">
+            Architecting <em>autonomous agentic workflows</em> with deterministic guardrails, <strong>tool calling</strong>, and human-in-the-loop oversight.
+          </h1>
+          <div id="logitTelemetryHud" class="logit-hud" style="display: none;">
+            <span>sampling_engine: T=0.2 · top_p=0.95 · commit: argmax · latency: 11.4ms</span>
+          </div>
+        </div>
 
         <!-- Architectural Agent Circuit Ribbon (Opening Signal Packet) -->
         <div class="hero-agent-circuit" aria-hidden="true">
@@ -2661,6 +3239,446 @@
           copyEmailAction.style.background = '#ffffff';
         }, 2200);
       }
+
+
+      // ==========================================================================
+      // ANIMATION SUITE: 5 AI-NATIVE OPENING EXPERIENCES + MASTER CONTROLLER
+      // ==========================================================================
+      var originalTitleHTML = 'Architecting <em>autonomous agentic workflows</em> with deterministic guardrails, <strong>tool calling</strong>, and human-in-the-loop oversight.';
+      var activeFxMode = 'master';
+
+      // 1. H100 KERNEL BOOT SEQUENCE
+      function playKernelBoot(onComplete) {
+        var overlay = document.getElementById('kernelBootOverlay');
+        var logsContainer = document.getElementById('kernelBootLogs');
+        var bar = document.getElementById('kernelBootBar');
+        var statusText = document.getElementById('kernelBootStatusText');
+        var pct = document.getElementById('kernelBootPct');
+        if (!overlay || !logsContainer) { if (onComplete) onComplete(); return; }
+
+        overlay.classList.remove('shutter-exit');
+        overlay.classList.add('active');
+        logsContainer.innerHTML = '';
+        bar.style.width = '0%';
+        pct.innerText = '0%';
+
+        var bootSteps = [
+          { tag: '[ 0.0012s ]', text: 'PCIe Gen5 x16 fabric link up (128 GB/s duplex)', ok: '[ONLINE]' },
+          { tag: '[ 0.0028s ]', text: 'NVIDIA H100 SXM5 80GB HBM3 memory pool @ 3.35 TB/s', ok: '[MOUNTED]' },
+          { tag: '[ 0.0041s ]', text: 'vLLM PagedAttention v0.6.3 + FlashAttention-3 kernel', ok: '[INITIALIZED]' },
+          { tag: '[ 0.0055s ]', text: 'Deterministic schema guardrail validator graph (<0.4ms)', ok: '[ARMED]' },
+          { tag: '[ 0.0072s ]', text: 'LangGraph supervisory state machine [5 cyclic nodes]', ok: '[READY]' },
+          { tag: '[ 0.0089s ]', text: 'System preflight verified. Launching AI Systems Workspace...', ok: '[OK]' }
+        ];
+
+        var stepIdx = 0;
+        var interval = setInterval(function() {
+          if (stepIdx < bootSteps.length) {
+            var s = bootSteps[stepIdx];
+            var div = document.createElement('div');
+            div.className = 'kernel-log-line';
+            div.innerHTML = '<span><span class="kernel-log-tag">' + s.tag + '</span>' + s.text + '</span><span class="kernel-log-ok">' + s.ok + '</span>';
+            logsContainer.appendChild(div);
+
+            var p = Math.round(((stepIdx + 1) / bootSteps.length) * 100);
+            bar.style.width = p + '%';
+            pct.innerText = p + '%';
+            stepIdx++;
+          } else {
+            clearInterval(interval);
+            statusText.innerText = 'PREFLIGHT READY · ENGAGING CANVASES';
+            setTimeout(function() {
+              overlay.classList.add('shutter-exit');
+              setTimeout(function() {
+                overlay.classList.remove('active', 'shutter-exit');
+                if (onComplete) onComplete();
+              }, 420);
+            }, 300);
+          }
+        }, 90);
+
+        var skipBtn = document.getElementById('kernelBootSkipBtn');
+        if (skipBtn) {
+          skipBtn.onclick = function() {
+            clearInterval(interval);
+            overlay.classList.add('shutter-exit');
+            setTimeout(function() {
+              overlay.classList.remove('active', 'shutter-exit');
+              if (onComplete) onComplete();
+            }, 200);
+          };
+        }
+      }
+
+      // 2. LOGIT SAMPLING / GREEDY CANDIDATE DECODE
+      function playLogitSampling(onComplete) {
+        var titleEl = document.getElementById('heroTitle');
+        var hud = document.getElementById('logitTelemetryHud');
+        var svg = document.getElementById('attentionSvgOverlay');
+        if (svg) svg.innerHTML = '';
+        if (!titleEl) { if (onComplete) onComplete(); return; }
+
+        if (hud) {
+          hud.style.display = 'inline-flex';
+          hud.innerHTML = '<span>sampling_engine: T=0.2 · top_p=0.95 · greedy_commit=True · TTFT=11.4ms</span>';
+        }
+
+        var tokenSlots = [
+          { target: 'Architecting', candidates: ['[0.74: Building]', '[0.88: Designing]', '[0.98: Architecting]'] },
+          { target: ' ', isSpace: true },
+          { target: '<em>autonomous', candidates: ['[0.61: cognitive]', '[0.82: adaptive]', '[0.95: autonomous]'], isEm: true },
+          { target: ' ', isSpace: true },
+          { target: 'agentic', candidates: ['[0.72: automated]', '[0.96: agentic]'], isEm: true },
+          { target: ' ', isSpace: true },
+          { target: 'workflows</em>', candidates: ['[0.80: pipelines]', '[0.99: workflows]'], isEm: true },
+          { target: ' ', isSpace: true },
+          { target: 'with', candidates: ['[0.99: with]'] },
+          { target: ' ', isSpace: true },
+          { target: 'deterministic', candidates: ['[0.77: strict]', '[0.97: deterministic]'] },
+          { target: ' ', isSpace: true },
+          { target: 'guardrails,', candidates: ['[0.96: guardrails,]'] },
+          { target: ' ', isSpace: true },
+          { target: '<strong>tool', candidates: ['[0.75: function]', '[0.94: tool]'], isStrong: true },
+          { target: ' ', isSpace: true },
+          { target: 'calling</strong>,', candidates: ['[0.99: calling]'], isStrong: true },
+          { target: ' ', isSpace: true },
+          { target: 'and', candidates: ['[0.99: and]'] },
+          { target: ' ', isSpace: true },
+          { target: 'human-in-the-loop', candidates: ['[0.84: supervisor]', '[0.97: human-in-the-loop]'] },
+          { target: ' ', isSpace: true },
+          { target: 'oversight.', candidates: ['[0.99: oversight.]'] }
+        ];
+
+        titleEl.innerHTML = '';
+        tokenSlots.forEach(function(slot, idx) {
+          if (slot.isSpace) {
+            var sp = document.createElement('span');
+            sp.innerText = ' ';
+            titleEl.appendChild(sp);
+          } else {
+            var span = document.createElement('span');
+            span.id = 'slot-' + idx;
+            span.className = 'logit-cand';
+            span.innerText = slot.candidates[0] || slot.target;
+            titleEl.appendChild(span);
+          }
+        });
+
+        var activeSlotIdx = 0;
+        function processNextSlot() {
+          if (activeSlotIdx >= tokenSlots.length) {
+            setTimeout(function() {
+              titleEl.innerHTML = originalTitleHTML;
+              if (hud) {
+                hud.innerHTML = '<span>sampling_engine: committed (100% tokens resolved)</span>';
+                setTimeout(function() { hud.style.display = 'none'; }, 2000);
+              }
+              if (onComplete) onComplete();
+            }, 300);
+            return;
+          }
+
+          var slot = tokenSlots[activeSlotIdx];
+          if (slot.isSpace) {
+            activeSlotIdx++;
+            processNextSlot();
+            return;
+          }
+
+          var el = document.getElementById('slot-' + activeSlotIdx);
+          if (!el) { activeSlotIdx++; processNextSlot(); return; }
+
+          var cands = slot.candidates;
+          var cIdx = 0;
+          var flicker = setInterval(function() {
+            if (cIdx < cands.length) {
+              el.innerText = cands[cIdx];
+              cIdx++;
+            } else {
+              clearInterval(flicker);
+              el.className = 'logit-snapped';
+              var finalWord = slot.target.replace(/<\/?(em|strong)>/g, '');
+              if (slot.isEm) {
+                el.innerHTML = '<em>' + finalWord + '</em>';
+              } else if (slot.isStrong) {
+                el.innerHTML = '<strong>' + finalWord + '</strong>';
+              } else {
+                el.innerText = finalWord;
+              }
+              activeSlotIdx++;
+              setTimeout(processNextSlot, 30);
+            }
+          }, 35);
+        }
+
+        processNextSlot();
+      }
+
+      // 3. BPE SUBWORDS ASSEMBLE (REVERSE MORPH)
+      function playBpeAssembly(onComplete) {
+        var titleEl = document.getElementById('heroTitle');
+        var svg = document.getElementById('attentionSvgOverlay');
+        if (svg) svg.innerHTML = '';
+        if (!titleEl) { if (onComplete) onComplete(); return; }
+
+        var bpeChunks = [
+          { text: 'Archit', id: 1842, c: 'c-0' },
+          { text: 'ecting', id: 4921, c: 'c-1' },
+          { text: ' ', isSpace: true },
+          { text: 'auton', id: 882, c: 'c-2', isEm: true },
+          { text: 'omous', id: 391, c: 'c-3', isEm: true },
+          { text: ' ', isSpace: true },
+          { text: 'agent', id: 7420, c: 'c-4', isEm: true },
+          { text: 'ic', id: 219, c: 'c-0', isEm: true },
+          { text: ' ', isSpace: true },
+          { text: 'work', id: 512, c: 'c-1', isEm: true },
+          { text: 'flows', id: 8943, c: 'c-2', isEm: true },
+          { text: ' ', isSpace: true },
+          { text: 'with', id: 341, c: 'c-3' },
+          { text: ' ', isSpace: true },
+          { text: 'determi', id: 4122, c: 'c-4' },
+          { text: 'nistic', id: 914, c: 'c-0' },
+          { text: ' ', isSpace: true },
+          { text: 'guard', id: 6201, c: 'c-1' },
+          { text: 'rails,', id: 184, c: 'c-2' },
+          { text: ' ', isSpace: true },
+          { text: 'tool', id: 3792, c: 'c-3', isStrong: true },
+          { text: ' ', isSpace: true },
+          { text: 'call', id: 2049, c: 'c-4', isStrong: true },
+          { text: 'ing,', id: 312, c: 'c-0', isStrong: true },
+          { text: ' ', isSpace: true },
+          { text: 'and', id: 290, c: 'c-1' },
+          { text: ' ', isSpace: true },
+          { text: 'human', id: 4208, c: 'c-2' },
+          { text: '-', id: 12, c: 'c-3' },
+          { text: 'in', id: 284, c: 'c-4' },
+          { text: '-', id: 12, c: 'c-0' },
+          { text: 'the', id: 262, c: 'c-1' },
+          { text: '-', id: 12, c: 'c-2' },
+          { text: 'loop', id: 3109, c: 'c-3' },
+          { text: ' ', isSpace: true },
+          { text: 'over', id: 1541, c: 'c-4' },
+          { text: 'sight.', id: 9812, c: 'c-0' }
+        ];
+
+        titleEl.innerHTML = '';
+        bpeChunks.forEach(function(ch, idx) {
+          if (ch.isSpace) {
+            var sp = document.createElement('span');
+            sp.innerText = ' ';
+            titleEl.appendChild(sp);
+          } else {
+            var span = document.createElement('span');
+            span.className = 'token-chunk ' + ch.c + ' bpe-subword-token';
+            span.id = 'bpe-chunk-' + idx;
+            span.setAttribute('data-token-id', ch.id);
+            span.innerText = ch.text;
+            var yOff = ((idx % 3) - 1) * 3;
+            span.style.transform = 'translateY(' + yOff + 'px)';
+            titleEl.appendChild(span);
+          }
+        });
+
+        setTimeout(function() {
+          var tokens = titleEl.querySelectorAll('.bpe-subword-token');
+          tokens.forEach(function(tok, i) {
+            setTimeout(function() {
+              tok.classList.add('assembling');
+            }, i * 16);
+          });
+
+          setTimeout(function() {
+            titleEl.innerHTML = originalTitleHTML;
+            if (onComplete) onComplete();
+          }, tokens.length * 16 + 400);
+        }, 600);
+      }
+
+      // 4. ATTENTION ARCS HEATMAP & DYNAMIC TRACE
+      function playAttentionArcs(onComplete) {
+        var titleEl = document.getElementById('heroTitle');
+        var svg = document.getElementById('attentionSvgOverlay');
+        if (!titleEl || !svg) { if (onComplete) onComplete(); return; }
+
+        titleEl.innerHTML = 'Architecting <span class="keyword-target" id="kw-auto"><em>autonomous</em></span> <span class="keyword-target" id="kw-agentic"><em>agentic workflows</em></span> with <span class="keyword-target" id="kw-guard">deterministic guardrails</span>, <span class="keyword-target" id="kw-tool"><strong>tool calling</strong></span>, and <span class="keyword-target" id="kw-human">human-in-the-loop</span> oversight.';
+
+        function drawArcs() {
+          var svgRect = svg.getBoundingClientRect();
+          svg.setAttribute('viewBox', '0 0 ' + svgRect.width + ' ' + svgRect.height);
+          svg.innerHTML = '';
+
+          var pairs = [
+            { from: 'kw-auto', to: 'kw-guard', weight: '0.94' },
+            { from: 'kw-agentic', to: 'kw-tool', weight: '0.88' },
+            { from: 'kw-guard', to: 'kw-human', weight: '0.97' }
+          ];
+
+          pairs.forEach(function(p, idx) {
+            var elA = document.getElementById(p.from);
+            var elB = document.getElementById(p.to);
+            if (!elA || !elB) return;
+
+            var rA = elA.getBoundingClientRect();
+            var rB = elB.getBoundingClientRect();
+
+            var x1 = rA.left + rA.width / 2 - svgRect.left;
+            var y1 = rA.top - svgRect.top;
+            var x2 = rB.left + rB.width / 2 - svgRect.left;
+            var y2 = rB.top - svgRect.top;
+
+            var midX = (x1 + x2) / 2;
+            var archHeight = Math.min(Math.abs(x2 - x1) * 0.22, 26);
+            var ctrlY = Math.max(Math.min(y1, y2) - archHeight, 16);
+
+            var pathData = 'M ' + x1 + ' ' + y1 + ' Q ' + midX + ' ' + ctrlY + ' ' + x2 + ' ' + y2;
+
+            var path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            path.setAttribute('d', pathData);
+            path.setAttribute('class', 'attention-arc');
+            path.setAttribute('id', 'arc-' + idx);
+            svg.appendChild(path);
+
+            var badgeG = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+            var rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+            rect.setAttribute('x', (midX - 22));
+            rect.setAttribute('y', (ctrlY - 10));
+            rect.setAttribute('width', '44');
+            rect.setAttribute('height', '18');
+            rect.setAttribute('class', 'attention-badge-rect');
+
+            var text = document.createElementNS('http://www.w3.org/2000/svg', 'text');
+            text.setAttribute('x', midX);
+            text.setAttribute('y', (ctrlY - 1));
+            text.setAttribute('class', 'attention-badge-text');
+            text.textContent = 'α=' + p.weight;
+
+            badgeG.appendChild(rect);
+            badgeG.appendChild(text);
+            svg.appendChild(badgeG);
+          });
+        }
+
+        setTimeout(drawArcs, 80);
+
+        // If in master sequence, auto clean up after 2.8s
+        if (activeFxMode === 'master') {
+          setTimeout(function() {
+            svg.innerHTML = '';
+            titleEl.innerHTML = originalTitleHTML;
+            if (onComplete) onComplete();
+          }, 2800);
+        } else {
+          // If manually selected in dock, keep arcs active for inspection!
+          if (onComplete) onComplete();
+        }
+      }
+
+      // 5. AGENTIC DAG STATE MACHINE IGNITION
+      function playAgenticDag(onComplete) {
+        var nodes = document.querySelectorAll('.circuit-node');
+        if (!nodes || nodes.length === 0) { if (onComplete) onComplete(); return; }
+
+        nodes.forEach(function(n) {
+          n.classList.remove('active');
+          var oldBadge = n.querySelector('.dag-node-badge');
+          if (oldBadge) oldBadge.remove();
+        });
+
+        var nodeTelemetry = [
+          'EVENT_IN',
+          'TOPOLOGY_OK',
+          '0.38ms_GUARD',
+          'SSH_EXEC',
+          'GATE_READY'
+        ];
+
+        var currNode = 0;
+        function triggerNode() {
+          if (currNode < nodes.length) {
+            var node = nodes[currNode];
+            node.classList.add('active');
+
+            var ring = document.createElement('div');
+            ring.className = 'dag-radar-ring';
+            node.appendChild(ring);
+            setTimeout(function() { ring.remove(); }, 850);
+
+            var badge = document.createElement('span');
+            badge.className = 'dag-node-badge';
+            badge.innerText = nodeTelemetry[currNode] || 'OK';
+            node.appendChild(badge);
+
+            currNode++;
+            setTimeout(triggerNode, 280);
+          } else {
+            setTimeout(function() {
+              if (onComplete) onComplete();
+            }, 400);
+          }
+        }
+
+        triggerNode();
+      }
+
+      // MASTER SEQUENCE CHOREOGRAPHY
+      function playMasterSequence() {
+        activeFxMode = 'master';
+        playKernelBoot(function() {
+          playLogitSampling(function() {
+            playAttentionArcs(function() {
+              playAgenticDag(function() {
+                if (typeof streamHeroTokens === 'function') {
+                  streamHeroTokens();
+                }
+              });
+            });
+          });
+        });
+      }
+
+      // DOCK CONTROLLER BINDINGS
+      var dockBtns = document.querySelectorAll('.dock-btn');
+      var replayActiveFxBtn = document.getElementById('replayActiveFx');
+
+      function runFx(mode) {
+        activeFxMode = mode;
+        dockBtns.forEach(function(b) {
+          b.classList.toggle('active', b.getAttribute('data-fx') === mode);
+        });
+
+        // Clear attention svg if switching away from attention
+        var svg = document.getElementById('attentionSvgOverlay');
+        var titleEl = document.getElementById('heroTitle');
+        if (mode !== 'attention' && svg) svg.innerHTML = '';
+        if (mode !== 'attention' && mode !== 'logits' && mode !== 'bpe' && titleEl) {
+          titleEl.innerHTML = originalTitleHTML;
+        }
+
+        if (mode === 'boot') playKernelBoot();
+        else if (mode === 'logits') playLogitSampling();
+        else if (mode === 'bpe') playBpeAssembly();
+        else if (mode === 'attention') playAttentionArcs();
+        else if (mode === 'dag') playAgenticDag();
+        else playMasterSequence();
+      }
+
+      dockBtns.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+          var mode = this.getAttribute('data-fx');
+          runFx(mode);
+        });
+      });
+
+      if (replayActiveFxBtn) {
+        replayActiveFxBtn.addEventListener('click', function() {
+          runFx(activeFxMode);
+        });
+      }
+
+      // Run Master Sequence on page entry
+      window.addEventListener('DOMContentLoaded', function() {
+        setTimeout(playMasterSequence, 120);
+      });
 
     })();
   </script>
