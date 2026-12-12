@@ -2223,7 +2223,7 @@
           <div class="contact-actions">
             <button class="copy-email-btn" id="copyEmailBtn" type="button">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-              <span id="copyEmailLabel">raizudeen2003@gmail.com</span>
+              <span id="copyEmailLabel">raizudeen.shameem@gmail.com</span>
             </button>
             <a href="https://www.linkedin.com/in/raizudeen-s" target="_blank" rel="noopener noreferrer" class="contact-link">LinkedIn ↗</a>
             <a href="https://github.com/Raizudeen-tech" target="_blank" rel="noopener noreferrer" class="contact-link">GitHub ↗</a>
@@ -2371,13 +2371,21 @@
       function playInferenceStream(mode) {
         currentStreamMode = mode;
         var rows = document.createDocumentFragment();
-        var descriptions = streamScripts[mode].map(function(step) {
+        var descriptions = streamScripts[mode].map(function(step, index) {
           var row = document.createElement('div');
           var label = document.createElement('dt');
           var description = document.createElement('dd');
           label.textContent = step[0];
           description.textContent = step[1];
           row.append(label, description);
+          // Reserve the tallest version of each step so replays never move the page.
+          Object.keys(streamScripts).forEach(function(key) {
+            if (key === mode) return;
+            var spacer = document.createElement('dd');
+            spacer.setAttribute('aria-hidden', 'true');
+            spacer.textContent = streamScripts[key][index][1];
+            row.append(spacer);
+          });
           rows.append(row);
           return description;
         });
@@ -3122,7 +3130,11 @@
         function runPortfolioAgent(query) {
           if (!agentOutput || !agentTraceLog) return;
           if (ragTimer) clearInterval(ragTimer);
+          // The answer panel may still be hidden in an inactive tab or below the fold.
+          whenVisible(agentOutput, function() { streamAnswer(query); });
+        }
 
+        function streamAnswer(query) {
           var q = (query || '').toLowerCase();
           var best = knowledgeBase[0];
           var bestScore = -1;
@@ -3202,7 +3214,7 @@
           { title: 'Ask Portfolio RAG Agent', sub: 'agent.query()', run: function() { document.getElementById('inference-lab').scrollIntoView({ behavior: 'smooth' }); if (askPortfolioAgentFn) askPortfolioAgentFn(input.value.trim() || 'What do you work on at Sify Technologies?'); } },
           { title: 'Toggle Light / Dark Theme', sub: 'theme.switch()', run: function() { if (themeBtn) themeBtn.click(); } },
           { title: 'Toggle Web Audio Micro-SFX', sub: 'audio.toggle()', run: function() { if (sfxBtn) sfxBtn.click(); } },
-          { title: 'Copy Email (raizudeen2003@gmail.com)', sub: 'clipboard.write()', run: function() { var b = document.getElementById('copyEmailBtn'); if (b) b.click(); } }
+          { title: 'Copy Email (' + copyEmailLabel.textContent + ')', sub: 'clipboard.write()', run: function() { if (copyEmailBtn) copyEmailBtn.click(); } }
         ];
 
         var selectedIdx = 0;
@@ -3326,8 +3338,8 @@
       var copyEmailBtn = document.getElementById('copyEmailBtn');
       var copyEmailLabel = document.getElementById('copyEmailLabel');
       if (copyEmailBtn && copyEmailLabel) {
+        var email = copyEmailLabel.textContent;
         copyEmailBtn.addEventListener('click', function() {
-          var email = 'raizudeen2003@gmail.com';
           function showCopied() {
             copyEmailBtn.classList.add('copied');
             copyEmailLabel.textContent = 'Copied to clipboard';
@@ -3354,8 +3366,45 @@
       // ========================================================================
       // 9. SCROLL REVEALS AND NAVIGATION
       // ========================================================================
+      var pendingReveals = new Map();
+      var revealObserver = null;
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        // Use a capped inset so even a tall project or a short footer can trigger.
+        var inset = Math.min(88, Math.round(window.innerHeight * 0.12));
+        revealObserver = new IntersectionObserver(function(entries) {
+          entries.forEach(function(entry) {
+            var job = pendingReveals.get(entry.target);
+            if (!job) return;
+            clearTimeout(job.timer);
+            if (entry.isIntersecting) {
+              job.timer = setTimeout(function() { startReveal(entry.target, true); }, 140);
+            }
+          });
+        }, { rootMargin: '0px 0px -' + inset + 'px 0px' });
+      }
+
+      function whenVisible(block, start) {
+        if (!revealObserver) return start(false);
+        var job = pendingReveals.get(block);
+        if (job) {
+          job.start = start;
+          return;
+        }
+        pendingReveals.set(block, { start: start });
+        revealObserver.observe(block);
+      }
+
+      function startReveal(block, animate) {
+        var job = pendingReveals.get(block);
+        if (!job) return;
+        clearTimeout(job.timer);
+        pendingReveals.delete(block);
+        revealObserver.unobserve(block);
+        job.start(animate);
+      }
+
       function initScrollReveals() {
-        if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+        if (!revealObserver) return;
 
         var groups = [
           { blocks: '.hero-facts', text: '.fact-value' },
@@ -3364,25 +3413,19 @@
           { blocks: '.workbench', text: '.workbench-kicker' },
           { blocks: '.lab-shell' },
           { blocks: '.exp-header, .exp-item', text: '.exp-role, .exp-item-label' },
-          { blocks: '.repo-card', text: '.repo-name, .repo-lang' },
+          { blocks: '.repo-card', text: '.repo-name' },
           { blocks: '.skill-card', text: '.skill-card-title' },
           { blocks: '.cred-card', text: '.cred-name' },
           { blocks: '.contact-card', text: '.contact-title' },
           { blocks: '.site-footer', text: ':scope > span' }
         ];
-        var pending = new Map();
-
-        function reveal(block, animate) {
-          var textSelector = pending.get(block);
-          if (!pending.delete(block)) return;
-          observer.unobserve(block);
-
+        function reveal(block, textSelector, animate) {
           if (!animate) {
             block.dataset.scrollReveal = 'immediate';
             return;
           }
 
-          if (textSelector) decodeTokens(Array.from(block.querySelectorAll(textSelector)), 400, 55);
+          if (textSelector) decodeTokens(Array.from(block.querySelectorAll(textSelector)), 420, 60);
           if (block.classList.contains('skill-card')) {
             block.querySelectorAll('.skill-pill').forEach(function(pill, index) {
               pill.style.setProperty('--pill-delay', (95 + index * 23) + 'ms');
@@ -3391,23 +3434,16 @@
           block.dataset.scrollReveal = 'entered';
         }
 
-        var observer = new IntersectionObserver(function(entries) {
-          entries.forEach(function(entry) {
-            if (entry.isIntersecting) reveal(entry.target, !entry.target.matches(':focus-within'));
-          });
-        }, { rootMargin: '0px 0px -32px 0px' });
-
         groups.forEach(function(group) {
           document.querySelectorAll(group.blocks).forEach(function(block) {
-            pending.set(block, group.text);
             block.dataset.scrollReveal = 'pending';
-            observer.observe(block);
+            whenVisible(block, function(animate) { reveal(block, group.text, animate); });
           });
         });
 
         document.getElementById('main').addEventListener('focusin', function(event) {
           var block = event.target.closest('[data-scroll-reveal="pending"]');
-          if (block) reveal(block, false);
+          if (block) startReveal(block, false);
         });
       }
 
@@ -3435,6 +3471,7 @@
           navSections.forEach(function(sec, idx) {
             if (sec.getBoundingClientRect().top <= 150) currentIdx = idx;
           });
+          if (scrollTop >= maxScroll - 1) currentIdx = navSections.length - 1;
           navLinks.forEach(function(link, idx) { link.classList.toggle('active', idx === currentIdx); });
 
           if (expTimeline && expRailFill) {
@@ -3466,8 +3503,14 @@
         initScrollNavigation();
         initScrollReveals();
 
+        // Reserve the final text layout, then start each animation when it comes into view.
         var phrase = document.getElementById('heroDecodePhrase');
-        if (phrase) decodeTokens([phrase], 740, 80);
+        [phrase, streamBody].forEach(function(block) {
+          if (!block || !revealObserver) return;
+          block.classList.add('waiting');
+          whenVisible(block, function() { block.classList.remove('waiting'); });
+        });
+        if (phrase) decodeTokens([phrase], 560, 40);
         playInferenceStream('triage');
       }
 
